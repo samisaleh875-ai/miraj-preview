@@ -176,7 +176,7 @@
     var url = BASE + "book/?id=" + encodeURIComponent(b[0]);
     var cv = coverURL(b);
     var ph = '<span class="ph"><b>' + esc(b[1]) + "</b><i>" + esc(b[2] || "") + "</i></span>";
-    var img = cv ? '<img loading="lazy" src="' + cv + '" alt="" onerror="this.style.display=\'none\';this.parentNode.className+=\' noimg\'">' : "";
+    var img = cv ? '<img loading="lazy" src="' + cv + '" alt="" style="position:relative;z-index:2" onerror="this.style.display=\'none\'">' : "";
     return '<a class="bk" href="' + url + '"><span class="cov">' + img + ph + "</span>" +
       '<b class="t">' + esc(b[1]) + "</b><span class=\"a\">" + esc(b[2] || "بدون مؤلف") + "</span></a>";
   }
