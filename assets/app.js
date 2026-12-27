@@ -135,7 +135,7 @@
     function paint(d) {
       if (!d) return;
       var v = typeof d.views === "number" ? d.views : (typeof d.value === "number" ? d.value : null);
-      var i = typeof d.installs === "number" ? d.installs : (typeof d.downloads === "number" ? d.downloads : null);
+      var i = (typeof d.installs === "number" && d.installs > 0) ? d.installs : (typeof d.downloads === "number" ? d.downloads : (typeof d.dlTotal === "number" ? d.dlTotal : null));
       var ve = $('[data-c="views"]'), ie = $('[data-c="installs"]');
       if (ve && v !== null) ve.textContent = num(v);
       if (ie && i !== null) ie.textContent = num(i);
