@@ -3,7 +3,15 @@
   "use strict";
 
   var HTML = document.documentElement;
-  var BASE = HTML.getAttribute("data-base") || "/";
+  /* الأساس بيتحسب من مسار السكربت نفسه — يشتغل تحت أي مجلد نشر */
+  var BASE = (function () {
+    var ss = document.getElementsByTagName("script"), i, src;
+    for (i = 0; i < ss.length; i++) {
+      src = ss[i].src || "";
+      if (src.indexOf("assets/app.js") > -1) return src.replace(/assets\/app\.js.*$/, "");
+    }
+    return "/";
+  })();
   var PAGE = (document.body && document.body.getAttribute("data-page")) || "";
   var AR = "٠١٢٣٤٥٦٧٨٩";
 
