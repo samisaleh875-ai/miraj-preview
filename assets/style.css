@@ -335,3 +335,5 @@ html,body{max-width:100%;overflow-x:hidden}
   .cats{grid-template-columns:minmax(0,1fr)!important}
   .films{grid-template-columns:minmax(0,1fr)!important}
 }
+.bk{overflow:hidden}
+.bk b.t,.bk span.a{max-width:100%;box-sizing:border-box}
